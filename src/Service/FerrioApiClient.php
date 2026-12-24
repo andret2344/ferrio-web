@@ -11,7 +11,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class FerrioApiClient
 {
-	private const int CACHE_TTL = 86400;
+	private const int CACHE_TTL = 300;
 	private const float HTTP_TIMEOUT = 10.0;
 
 	public function __construct(
@@ -28,7 +28,8 @@ class FerrioApiClient
 	{
 		$cacheKey = "ferrio_holidays_{$lang}_{$month}_{$day}";
 
-		return $this->cache->get($cacheKey, function (ItemInterface $item) use ($day, $month, $lang): array {
+		// Do not reuse entries written with the former 24-hour TTL.
+		return $this->cache->get('fresh_' . $cacheKey, function (ItemInterface $item) use ($day, $month, $lang): array {
 			$item->expiresAfter(self::CACHE_TTL);
 
 			$this->logger->debug('Fetching holidays from API', [

@@ -43,7 +43,7 @@ final class DayControllerErrorTest extends WebTestCase
 	}
 
 	#[Test]
-	public function apiFailureReturnsCacheHeaders(): void
+	public function apiFailureIsNotCacheable(): void
 	{
 		$client = static::createClient();
 
@@ -55,6 +55,24 @@ final class DayControllerErrorTest extends WebTestCase
 		$client->request('GET', '/en/day/3/10');
 
 		$cacheControl = $client->getResponse()->headers->get('Cache-Control');
-		self::assertStringContainsString('public', $cacheControl);
+		self::assertStringContainsString('no-store', $cacheControl);
+		self::assertStringNotContainsString('public', $cacheControl);
+	}
+
+	#[Test]
+	public function successfulDayHasShortCacheLifetime(): void
+	{
+		$client = static::createClient();
+		$mock = $this->createMock(FerrioApiClient::class);
+		$mock->method('fetchHolidaysByDate')->willReturn([]);
+		$client->getContainer()->set(FerrioApiClient::class, $mock);
+
+		$client->request('GET', '/pl/day/12/26');
+
+		self::assertResponseIsSuccessful();
+		$headers = $client->getResponse()->headers;
+		self::assertSame('60', (string) $headers->getCacheControlDirective('max-age'));
+		self::assertSame('60', (string) $headers->getCacheControlDirective('s-maxage'));
+		self::assertFalse($headers->hasCacheControlDirective('stale-while-revalidate'));
 	}
 }

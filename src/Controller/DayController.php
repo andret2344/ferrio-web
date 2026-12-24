@@ -38,8 +38,15 @@ final class DayController extends AbstractController
 			'randomDay' => VirtualDate::getRandomDate(),
 		]);
 
-		$response->setSharedMaxAge(3600);
-		$response->headers->set('Cache-Control', 'public, max-age=900, s-maxage=3600, stale-while-revalidate=86400');
+		if ($dayResult === null) {
+			$response->headers->set('Cache-Control', 'private, no-store');
+
+			return $response;
+		}
+
+		$response->setPublic();
+		$response->setMaxAge(60);
+		$response->setSharedMaxAge(60);
 		$response->setEtag(md5($response->getContent()));
 
 		return $response;
