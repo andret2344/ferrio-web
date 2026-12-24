@@ -28,8 +28,7 @@ class FerrioApiClient
 	{
 		$cacheKey = "ferrio_holidays_{$lang}_{$month}_{$day}";
 
-		// Do not reuse entries written with the former 24-hour TTL.
-		return $this->cache->get('fresh_' . $cacheKey, function (ItemInterface $item) use ($day, $month, $lang): array {
+		return $this->cache->get($cacheKey, function (ItemInterface $item) use ($day, $month, $lang): array {
 			$item->expiresAfter(self::CACHE_TTL);
 
 			$this->logger->debug('Fetching holidays from API', [
