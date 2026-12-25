@@ -80,7 +80,7 @@ final class HolidayConnector
 	{
 		$weekOffset = max(-self::MAX_WEEK_OFFSET, min(self::MAX_WEEK_OFFSET, $weekOffset));
 
-		$today = $today === null ? new \DateTimeImmutable('today', $tz) : ($tz === null ? $today : $today->setTimezone($tz))->setTime(0, 0);
+		$today = $this->normalizeToday($today, $tz);
 		$start = $this->getStartDate($weekOffset, $today);
 		$entries = VirtualDate::generateDateEntries($start['month'], $start['day'], 7, $today->getTimezone(), $start['year'], $today);
 
@@ -96,6 +96,15 @@ final class HolidayConnector
 		}
 
 		return $days;
+	}
+
+	private function normalizeToday(?\DateTimeImmutable $today, ?\DateTimeZone $tz): \DateTimeImmutable
+	{
+		if ($today === null) {
+			return new \DateTimeImmutable('today', $tz);
+		}
+
+		return ($tz === null ? $today : $today->setTimezone($tz))->setTime(0, 0);
 	}
 
 	/**

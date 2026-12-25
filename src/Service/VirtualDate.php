@@ -123,6 +123,8 @@ final class VirtualDate
 
 	/**
 	 * Days between today and the given month/day.
+	 * Virtual February cards are anchored to February 28; real dates keep their
+	 * Gregorian distance, even when their labels overlap a virtual card.
 	 */
 	public static function calcDaysFromToday(int $month, int $day, DateTimeImmutable $today, ?int $year = null): int
 	{
