@@ -23,7 +23,7 @@
     } %}
 
     {# Prevent indexing of far-offset pages to avoid thin/duplicate content #}
-    {% if weekOffset|abs > 4 %}
+    {% if weekOffset|abs > constant('App\\Service\\HolidayConnector::MAX_INDEXED_WEEK_OFFSET') %}
         <meta name="robots" content="noindex, follow">
     {% endif %}
 

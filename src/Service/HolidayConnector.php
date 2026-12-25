@@ -11,6 +11,8 @@ use Psr\Log\LoggerInterface;
 final class HolidayConnector
 {
 	public const int MAX_WEEK_OFFSET = 52;
+	/** Upcoming pages further away than this are noindexed and left out of the sitemap. */
+	public const int MAX_INDEXED_WEEK_OFFSET = 4;
 
 	public function __construct(
 		private readonly FerrioApiClient $apiClient,

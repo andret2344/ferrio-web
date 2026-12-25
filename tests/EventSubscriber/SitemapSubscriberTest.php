@@ -69,8 +69,8 @@ final class SitemapSubscriberTest extends TestCase
 
 		$this->subscriber->populate($event);
 
-		// 105 upcoming URLs (weeks -52 to 52)
-		self::assertCount(105, $urls['upcoming']);
+		// 9 upcoming URLs (weeks -4 to 4, the rest is noindexed)
+		self::assertCount(9, $urls['upcoming']);
 	}
 
 	#[Test]

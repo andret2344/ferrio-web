@@ -53,7 +53,7 @@ final class SitemapSubscriber implements EventSubscriberInterface
 
 	private function addUpcomingUrls(UrlContainerInterface $urls): void
 	{
-		for ($week = -HolidayConnector::MAX_WEEK_OFFSET; $week <= HolidayConnector::MAX_WEEK_OFFSET; $week++) {
+		for ($week = -HolidayConnector::MAX_INDEXED_WEEK_OFFSET; $week <= HolidayConnector::MAX_INDEXED_WEEK_OFFSET; $week++) {
 			$enUrl = $this->urlGenerator->generate('upcoming', [
 				'_locale' => 'en',
 				'week' => $week,
