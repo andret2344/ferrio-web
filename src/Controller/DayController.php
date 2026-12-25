@@ -47,7 +47,6 @@ final class DayController extends AbstractController
 		$response->setPublic();
 		$response->setMaxAge(60);
 		$response->setSharedMaxAge(60);
-		$response->setEtag(md5($response->getContent()));
 
 		return $response;
 	}
