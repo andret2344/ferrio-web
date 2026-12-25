@@ -11,7 +11,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class FerrioApiClient
 {
-	private const int CACHE_TTL = 86400;
+	private const int CACHE_TTL = 300;
 	private const float HTTP_TIMEOUT = 10.0;
 
 	public function __construct(
