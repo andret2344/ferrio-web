@@ -4,7 +4,7 @@
 	"minimum-stability": "stable",
 	"prefer-stable": true,
 	"require": {
-		"php": ">=8.5",
+		"php": ">=8.6",
 		"ext-ctype": "*",
 		"ext-iconv": "*",
 		"presta/sitemap-bundle": "^4.3",
@@ -82,7 +82,7 @@
 	"extra": {
 		"symfony": {
 			"allow-contrib": false,
-			"require": "7.*"
+			"require": "8.*"
 		}
 	}
 }
