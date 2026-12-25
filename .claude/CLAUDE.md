@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Ferrio-web is a Symfony 7 (PHP 8.5) web application that displays holidays for any day of the year. It consumes an external REST API (`api.ferrio.app`) and presents holidays in a
+Ferrio-web is a Symfony 8.2 (PHP 8.6) web application that displays holidays for any day of the year. It consumes an external REST API (`api.ferrio.app`) and presents holidays in a
 browsable calendar-style interface. Frontend uses Webpack Encore with TypeScript, Tailwind CSS 4, and PostCSS.
 
 ## Commands
@@ -29,7 +29,7 @@ browsable calendar-style interface. Frontend uses Webpack Encore with TypeScript
 ### Request Flow
 
 Controllers receive requests with locale from the URL path (`/{_locale}/...`) -> `HolidayConnector` orchestrates data
-fetching -> `FerrioApiClient` calls the external API with caching (86400s TTL) -> entities (`DayResult`, `Holiday`) are passed to Twig templates.
+fetching -> `FerrioApiClient` calls the external API with caching (300s TTL, dedicated `cache.ferrio_day` pool, keys include the year) -> entities (`DayResult`, `Holiday`) are passed to Twig templates.
 
 ### Invariants
 
@@ -56,7 +56,7 @@ fetching -> `FerrioApiClient` calls the external API with caching (86400s TTL) -
 - Entities are `final readonly` classes with promoted constructor properties
 - Services use constructor injection with `readonly` properties
 - Controllers are `final` classes extending `AbstractController`
-- Responses set HTTP cache headers: day and upcoming pages max-age, s-maxage, stale-while-revalidate and ETag; static pages (privacy, terms, apps) only s-maxage
+- Responses set HTTP cache headers: day pages public with 60s max-age and s-maxage; upcoming pages private with 60s max-age and `Vary: Cookie` (dates depend on the `timezone` cookie); both `no-store` when the API fails; static pages (privacy, terms, apps) public with 3600s max-age and 86400s s-maxage
 - Templates use `app.request.locale` (not a separate `lang` variable) for locale checks in shared partials
 
 ## Where the rest lives
@@ -64,6 +64,7 @@ fetching -> `FerrioApiClient` calls the external API with caching (86400s TTL) -
 - `.claude/rules/routing.md` -- URL structure, locale handling, legacy redirects, route list
 - `.claude/rules/virtual-date.md` -- the 367-day virtual calendar
 - `.claude/rules/seo.md` -- titles, noindex, sitemap, `Vary`, carousel progressive enhancement
+- `.claude/rules/frontend.md` -- why some JS packages are held back, browser targets
 - `.claude/rules/testing.md` -- PHPUnit setup, mocking `FerrioApiClient`, test URLs
 
 ## Keeping this file current

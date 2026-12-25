@@ -15,7 +15,7 @@ final class UpcomingControllerErrorTest extends WebTestCase
 	{
 		$client = static::createClient();
 
-		$mock = $this->createMock(FerrioApiClient::class);
+		$mock = $this->createStub(FerrioApiClient::class);
 		$mock->method('fetchHolidaysByDate')
 			->willThrowException(new \RuntimeException('API unavailable'));
 
@@ -31,7 +31,7 @@ final class UpcomingControllerErrorTest extends WebTestCase
 	{
 		$client = static::createClient();
 
-		$mock = $this->createMock(FerrioApiClient::class);
+		$mock = $this->createStub(FerrioApiClient::class);
 		$mock->method('fetchHolidaysByDate')
 			->willThrowException(new \RuntimeException('timeout'));
 
@@ -48,7 +48,7 @@ final class UpcomingControllerErrorTest extends WebTestCase
 		$client = static::createClient();
 		$calls = 0;
 
-		$mock = $this->createMock(FerrioApiClient::class);
+		$mock = $this->createStub(FerrioApiClient::class);
 		$mock->method('fetchHolidaysByDate')
 			->willReturnCallback(static function () use (&$calls): array {
 				if (++$calls === 2) {
@@ -70,7 +70,7 @@ final class UpcomingControllerErrorTest extends WebTestCase
 	public function successfulWeekHasShortPrivateCacheLifetime(): void
 	{
 		$client = static::createClient();
-		$mock = $this->createMock(FerrioApiClient::class);
+		$mock = $this->createStub(FerrioApiClient::class);
 		$mock->method('fetchHolidaysByDate')->willReturn([]);
 		$client->getContainer()->set(FerrioApiClient::class, $mock);
 

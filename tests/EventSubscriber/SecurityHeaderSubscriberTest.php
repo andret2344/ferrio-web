@@ -32,7 +32,7 @@ final class SecurityHeaderSubscriberTest extends TestCase
 	{
 		$subscriber = new SecurityHeaderSubscriber();
 		$request = Request::create('/');
-		$kernel = $this->createMock(HttpKernelInterface::class);
+		$kernel = $this->createStub(HttpKernelInterface::class);
 
 		$event = new RequestEvent($kernel, $request, HttpKernelInterface::MAIN_REQUEST);
 		$subscriber->onKernelRequest($event);
@@ -48,7 +48,7 @@ final class SecurityHeaderSubscriberTest extends TestCase
 	{
 		$subscriber = new SecurityHeaderSubscriber();
 		$request = Request::create('/');
-		$kernel = $this->createMock(HttpKernelInterface::class);
+		$kernel = $this->createStub(HttpKernelInterface::class);
 
 		$event = new RequestEvent($kernel, $request, HttpKernelInterface::SUB_REQUEST);
 		$subscriber->onKernelRequest($event);
@@ -62,7 +62,7 @@ final class SecurityHeaderSubscriberTest extends TestCase
 		$subscriber = new SecurityHeaderSubscriber();
 		$request = Request::create('/');
 		$response = new Response('', 200, ['Content-Type' => 'text/html; charset=UTF-8']);
-		$kernel = $this->createMock(HttpKernelInterface::class);
+		$kernel = $this->createStub(HttpKernelInterface::class);
 
 		$requestEvent = new RequestEvent($kernel, $request, HttpKernelInterface::MAIN_REQUEST);
 		$subscriber->onKernelRequest($requestEvent);
@@ -101,7 +101,7 @@ final class SecurityHeaderSubscriberTest extends TestCase
 		$request = Request::create('/');
 		$xmlContent = '<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://example.com</loc></url></urlset>';
 		$response = new Response($xmlContent, 200, ['Content-Type' => 'text/xml; charset=UTF-8']);
-		$kernel = $this->createMock(HttpKernelInterface::class);
+		$kernel = $this->createStub(HttpKernelInterface::class);
 
 		$requestEvent = new RequestEvent($kernel, $request, HttpKernelInterface::MAIN_REQUEST);
 		$subscriber->onKernelRequest($requestEvent);
@@ -128,7 +128,7 @@ final class SecurityHeaderSubscriberTest extends TestCase
 	public function generatesUniqueNoncePerRequest(): void
 	{
 		$subscriber = new SecurityHeaderSubscriber();
-		$kernel = $this->createMock(HttpKernelInterface::class);
+		$kernel = $this->createStub(HttpKernelInterface::class);
 
 		$request1 = Request::create('/');
 		$subscriber->onKernelRequest(new RequestEvent($kernel, $request1, HttpKernelInterface::MAIN_REQUEST));
@@ -149,7 +149,7 @@ final class SecurityHeaderSubscriberTest extends TestCase
 		$response = new Response();
 
 		$event = new ResponseEvent(
-			$this->createMock(HttpKernelInterface::class),
+			$this->createStub(HttpKernelInterface::class),
 			Request::create('/'),
 			HttpKernelInterface::SUB_REQUEST,
 			$response,

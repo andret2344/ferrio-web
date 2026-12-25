@@ -19,7 +19,7 @@ final class SitemapSubscriberTest extends TestCase
 
 	protected function setUp(): void
 	{
-		$this->urlGenerator = $this->createMock(UrlGeneratorInterface::class);
+		$this->urlGenerator = $this->createStub(UrlGeneratorInterface::class);
 		$this->urlGenerator->method('generate')
 			->willReturnCallback(fn(string $route, array $params = []) => "https://ferrio.app/{$route}/" . implode('/', $params));
 
@@ -39,13 +39,13 @@ final class SitemapSubscriberTest extends TestCase
 	public function populateAddsDayUrls(): void
 	{
 		$urls = [];
-		$container = $this->createMock(UrlContainerInterface::class);
+		$container = $this->createStub(UrlContainerInterface::class);
 		$container->method('addUrl')
 			->willReturnCallback(function (Url $url, string $section) use (&$urls): void {
 				$urls[$section][] = $url;
 			});
 
-		$event = $this->createMock(SitemapPopulateEvent::class);
+		$event = $this->createStub(SitemapPopulateEvent::class);
 		$event->method('getUrlContainer')->willReturn($container);
 
 		$this->subscriber->populate($event);
@@ -58,13 +58,13 @@ final class SitemapSubscriberTest extends TestCase
 	public function populateAddsUpcomingUrls(): void
 	{
 		$urls = [];
-		$container = $this->createMock(UrlContainerInterface::class);
+		$container = $this->createStub(UrlContainerInterface::class);
 		$container->method('addUrl')
 			->willReturnCallback(function (Url $url, string $section) use (&$urls): void {
 				$urls[$section][] = $url;
 			});
 
-		$event = $this->createMock(SitemapPopulateEvent::class);
+		$event = $this->createStub(SitemapPopulateEvent::class);
 		$event->method('getUrlContainer')->willReturn($container);
 
 		$this->subscriber->populate($event);
@@ -77,13 +77,13 @@ final class SitemapSubscriberTest extends TestCase
 	public function populateAddsStaticUrls(): void
 	{
 		$urls = [];
-		$container = $this->createMock(UrlContainerInterface::class);
+		$container = $this->createStub(UrlContainerInterface::class);
 		$container->method('addUrl')
 			->willReturnCallback(function (Url $url, string $section) use (&$urls): void {
 				$urls[$section][] = $url;
 			});
 
-		$event = $this->createMock(SitemapPopulateEvent::class);
+		$event = $this->createStub(SitemapPopulateEvent::class);
 		$event->method('getUrlContainer')->willReturn($container);
 
 		$this->subscriber->populate($event);

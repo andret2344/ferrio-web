@@ -32,7 +32,7 @@ final class LocaleSubscriberTest extends TestCase
 		$request->cookies->set('language', 'pl');
 
 		$event = new RequestEvent(
-			$this->createMock(HttpKernelInterface::class),
+			$this->createStub(HttpKernelInterface::class),
 			$request,
 			HttpKernelInterface::MAIN_REQUEST,
 		);
@@ -50,7 +50,7 @@ final class LocaleSubscriberTest extends TestCase
 		$request = Request::create('/');
 
 		$event = new RequestEvent(
-			$this->createMock(HttpKernelInterface::class),
+			$this->createStub(HttpKernelInterface::class),
 			$request,
 			HttpKernelInterface::MAIN_REQUEST,
 		);
@@ -71,7 +71,7 @@ final class LocaleSubscriberTest extends TestCase
 		$request->cookies->set('language', 'en');
 
 		$event = new RequestEvent(
-			$this->createMock(HttpKernelInterface::class),
+			$this->createStub(HttpKernelInterface::class),
 			$request,
 			HttpKernelInterface::MAIN_REQUEST,
 		);

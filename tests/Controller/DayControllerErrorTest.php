@@ -15,7 +15,7 @@ final class DayControllerErrorTest extends WebTestCase
 	{
 		$client = static::createClient();
 
-		$mock = $this->createMock(FerrioApiClient::class);
+		$mock = $this->createStub(FerrioApiClient::class);
 		$mock->method('fetchHolidaysByDate')
 			->willThrowException(new \RuntimeException('API unavailable'));
 
@@ -31,7 +31,7 @@ final class DayControllerErrorTest extends WebTestCase
 	{
 		$client = static::createClient();
 
-		$mock = $this->createMock(FerrioApiClient::class);
+		$mock = $this->createStub(FerrioApiClient::class);
 		$mock->method('fetchHolidaysByDate')
 			->willThrowException(new \RuntimeException('timeout'));
 
@@ -47,7 +47,7 @@ final class DayControllerErrorTest extends WebTestCase
 	{
 		$client = static::createClient();
 
-		$mock = $this->createMock(FerrioApiClient::class);
+		$mock = $this->createStub(FerrioApiClient::class);
 		$mock->method('fetchHolidaysByDate')
 			->willThrowException(new \RuntimeException('error'));
 
@@ -63,7 +63,7 @@ final class DayControllerErrorTest extends WebTestCase
 	public function successfulDayHasShortCacheLifetime(): void
 	{
 		$client = static::createClient();
-		$mock = $this->createMock(FerrioApiClient::class);
+		$mock = $this->createStub(FerrioApiClient::class);
 		$mock->method('fetchHolidaysByDate')->willReturn([]);
 		$client->getContainer()->set(FerrioApiClient::class, $mock);
 

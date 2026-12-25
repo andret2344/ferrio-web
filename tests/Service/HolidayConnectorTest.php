@@ -9,18 +9,18 @@ use App\Entity\Holiday;
 use App\Service\FerrioApiClient;
 use App\Service\HolidayConnector;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 
 final class HolidayConnectorTest extends TestCase
 {
-	private FerrioApiClient&MockObject $apiClient;
+	private FerrioApiClient&Stub $apiClient;
 	private HolidayConnector $connector;
 
 	protected function setUp(): void
 	{
-		$this->apiClient = $this->createMock(FerrioApiClient::class);
+		$this->apiClient = $this->createStub(FerrioApiClient::class);
 		$this->connector = new HolidayConnector($this->apiClient, new NullLogger());
 	}
 
