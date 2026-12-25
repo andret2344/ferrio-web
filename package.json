@@ -1,18 +1,19 @@
 {
 	"devDependencies": {
-		"@babel/core": "^7.29.0",
-		"@babel/preset-env": "^7.29.3",
-		"@symfony/webpack-encore": "^6.0.0",
-		"@tailwindcss/postcss": "^4.2.4",
-		"core-js": "^3.49.0",
-		"postcss": "^8.5.13",
-		"postcss-loader": "^8.2.1",
-		"tailwindcss": "^4.2.4",
-		"ts-loader": "^9.5.7",
+		"@babel/core": "^8.1.9",
+		"@babel/preset-env": "^8.1.5",
+		"@symfony/webpack-encore": "^7.2.1",
+		"@tailwindcss/postcss": "^4.3.5",
+		"babel-plugin-polyfill-corejs3": "^1.0.0",
+		"core-js": "^3.52.0",
+		"postcss": "^8.5.35",
+		"postcss-loader": "^8.2.2",
+		"tailwindcss": "^4.3.5",
+		"ts-loader": "^9.6.2",
 		"typescript": "^6.0.3",
-		"webpack": "^5.106.2",
-		"webpack-cli": "^7.0.2",
-		"webpack-dev-server": "^5.2.3"
+		"webpack": "^5.114.4",
+		"webpack-cli": "^7.3.4",
+		"webpack-dev-server": "^6.4.1"
 	},
 	"license": "UNLICENSED",
 	"private": true,
@@ -21,5 +22,17 @@
 		"dev": "encore dev",
 		"watch": "encore dev --watch",
 		"build": "encore production --progress"
+	},
+	"browserslist": [
+		"chrome >= 111",
+		"edge >= 111",
+		"firefox >= 128",
+		"safari >= 16.4",
+		"ios_saf >= 16.4"
+	],
+	"resolutions": {
+		"css-select": "^7.0.0",
+		"css-what": "^8.1.0",
+		"domutils": "^4.1.2"
 	}
 }

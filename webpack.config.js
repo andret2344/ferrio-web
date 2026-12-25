@@ -1,4 +1,4 @@
-const Encore = require('@symfony/webpack-encore');
+const { default: Encore } = require('@symfony/webpack-encore');
 
 if (!Encore.isRuntimeEnvironmentConfigured()) {
 	Encore.configureRuntimeEnvironment(process.env.NODE_ENV || 'dev');
@@ -23,9 +23,8 @@ Encore
 	.enableSourceMaps(!Encore.isProduction())
 	.enableVersioning(Encore.isProduction())
 
-	.configureBabelPresetEnv((config) => {
-		config.useBuiltIns = 'usage';
-		config.corejs = '3.38';
+	.configureBabel((config) => {
+		config.plugins.push(['polyfill-corejs3', { method: 'usage-global', version: '3.52' }]);
 	})
 
 	.enableTypeScriptLoader()
