@@ -123,20 +123,22 @@ final class VirtualDate
 
 	/**
 	 * Days between today and the given month/day.
+	 * Virtual February cards are anchored to February 28; real dates keep their
+	 * Gregorian distance, even when their labels overlap a virtual card.
 	 */
-	public static function calcDaysFromToday(int $month, int $day, DateTimeImmutable $today): int
+	public static function calcDaysFromToday(int $month, int $day, DateTimeImmutable $today, ?int $year = null): int
 	{
-		$year = (int)$today->format('Y');
+		$year ??= (int)$today->format('Y');
 
 		if ($month === 2 && $day > 28) {
-			$feb28 = new DateTimeImmutable("{$year}-02-28");
+			$feb28 = new DateTimeImmutable("{$year}-02-28", $today->getTimezone());
 			$base = (int)$today->diff($feb28)
 				->format('%r%a');
 
 			return $base + ($day - 28);
 		}
 
-		$target = new DateTimeImmutable("{$year}-{$month}-{$day}");
+		$target = new DateTimeImmutable("{$year}-{$month}-{$day}", $today->getTimezone());
 
 		return (int)$today->diff($target)
 			->format('%r%a');
@@ -145,27 +147,31 @@ final class VirtualDate
 	/**
 	 * Generate at least $minCount display entries starting from the given date.
 	 *
-	 * @return list<array{month: int, day: int, daysFromToday: int}>
+	 * @return list<array{month: int, day: int, year: int, daysFromToday: int}>
 	 */
-	public static function generateDateEntries(int $startMonth, int $startDay, int $minCount, ?\DateTimeZone $tz = null): array
+	public static function generateDateEntries(int $startMonth, int $startDay, int $minCount, ?\DateTimeZone $tz = null, ?int $startYear = null, ?DateTimeImmutable $today = null): array
 	{
-		$today = new DateTimeImmutable('today', $tz);
+		$today ??= new DateTimeImmutable('today', $tz);
+		$year = $startYear ?? (int)$today->format('Y');
 		$entries = [];
 		$month = $startMonth;
 		$day = $startDay;
 
 		while (count($entries) < $minCount) {
-			$diff = self::calcDaysFromToday($month, $day, $today);
-			$entries[] = ['month' => $month, 'day' => $day, 'daysFromToday' => $diff];
+			$diff = self::calcDaysFromToday($month, $day, $today, $year);
+			$entries[] = ['month' => $month, 'day' => $day, 'year' => $year, 'daysFromToday' => $diff];
 
 			if ($month === 2 && $day === 28) {
-				$entries[] = ['month' => 2, 'day' => 29, 'daysFromToday' => $diff + 1];
-				$entries[] = ['month' => 2, 'day' => 30, 'daysFromToday' => $diff + 2];
+				$entries[] = ['month' => 2, 'day' => 29, 'year' => $year, 'daysFromToday' => $diff + 1];
+				$entries[] = ['month' => 2, 'day' => 30, 'year' => $year, 'daysFromToday' => $diff + 2];
 			} else if ($month === 2 && $day === 29) {
-				$entries[] = ['month' => 2, 'day' => 30, 'daysFromToday' => $diff + 1];
+				$entries[] = ['month' => 2, 'day' => 30, 'year' => $year, 'daysFromToday' => $diff + 1];
 			}
 
 			$next = self::nextRealDay($month, $day);
+			if ($next['month'] < $month) {
+				$year++;
+			}
 			$month = $next['month'];
 			$day = $next['day'];
 		}
