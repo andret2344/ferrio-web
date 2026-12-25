@@ -11,7 +11,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class FerrioApiClient
 {
-	private const int CACHE_TTL = 86400;
+	private const int CACHE_TTL = 300;
 	private const float HTTP_TIMEOUT = 10.0;
 
 	public function __construct(
@@ -24,15 +24,17 @@ class FerrioApiClient
 	/**
 	 * @return list<array<string, mixed>>
 	 */
-	public function fetchHolidaysByDate(int $day, int $month, string $lang = 'en'): array
+	public function fetchHolidaysByDate(int $day, int $month, string $lang = 'en', ?int $year = null): array
 	{
-		$cacheKey = "ferrio_holidays_{$lang}_{$month}_{$day}";
+		$year ??= (int)(new \DateTimeImmutable())->format('Y');
+		$cacheKey = "ferrio_holidays_{$lang}_{$year}_{$month}_{$day}";
 
-		return $this->cache->get($cacheKey, function (ItemInterface $item) use ($day, $month, $lang): array {
+		return $this->cache->get($cacheKey, function (ItemInterface $item) use ($day, $month, $lang, $year): array {
 			$item->expiresAfter(self::CACHE_TTL);
 
 			$this->logger->debug('Fetching holidays from API', [
 				'month' => $month,
+				'year' => $year,
 				'day' => $day,
 				'lang' => $lang,
 			]);
@@ -42,6 +44,7 @@ class FerrioApiClient
 					'lang' => $lang,
 					'day' => $day,
 					'month' => $month,
+					'year' => $year,
 				],
 				'timeout' => self::HTTP_TIMEOUT,
 			]);

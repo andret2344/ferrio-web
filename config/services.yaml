@@ -22,4 +22,5 @@ services:
 
     App\Service\FerrioApiClient:
         arguments:
+            $cache: '@cache.ferrio_day'
             $apiBaseUrl: '%env(FERRIO_API_BASE_URL)%'

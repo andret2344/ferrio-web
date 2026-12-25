@@ -44,9 +44,16 @@ final class UpcomingController extends AbstractController
 			'lastDate' => $lastDate,
 		]);
 
-		$response->setSharedMaxAge(3600);
-		$response->headers->set('Cache-Control', 'public, max-age=900, s-maxage=3600, stale-while-revalidate=86400');
-		$response->setEtag(md5($response->getContent()));
+		if ($days === null) {
+			$response->headers->set('Cache-Control', 'private, no-store');
+
+			return $response;
+		}
+
+		// The displayed dates depend on the visitor's timezone cookie.
+		$response->setPrivate();
+		$response->setMaxAge(60);
+		$response->setVary('Cookie', false);
 
 		return $response;
 	}
