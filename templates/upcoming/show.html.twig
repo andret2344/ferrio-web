@@ -134,9 +134,9 @@
                                             {{ lang == 'pl' ? 'Dzisiaj' : 'Today' }}
                                         {% elseif day.daysFromToday < 0 %}
                                             {% set abs = day.daysFromToday|abs %}
-                                            {{ lang == 'pl' ? abs ~ ' dni temu' : (abs == 1 ? '1 day ago' : abs ~ ' days ago') }}
+                                            {{ lang == 'pl' ? (abs == 1 ? '1 dzień temu' : abs ~ ' dni temu') : (abs == 1 ? '1 day ago' : abs ~ ' days ago') }}
                                         {% else %}
-                                            {{ lang == 'pl' ? 'Za ' ~ day.daysFromToday ~ ' dni' : (day.daysFromToday == 1 ? 'In 1 day' : 'In ' ~ day.daysFromToday ~ ' days') }}
+                                            {{ lang == 'pl' ? (day.daysFromToday == 1 ? 'Za 1 dzień' : 'Za ' ~ day.daysFromToday ~ ' dni') : (day.daysFromToday == 1 ? 'In 1 day' : 'In ' ~ day.daysFromToday ~ ' days') }}
                                         {% endif %}
                                     </span>
                                 </div>

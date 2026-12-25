@@ -1,5 +1,6 @@
 {% set current_route = app.request.attributes.get('_route') %}
-{% set route_params = app.request.attributes.get('_route_params')|filter((v, k) => k != '_locale') %}
+{# No route is matched on 404 pages #}
+{% set route_params = (app.request.attributes.get('_route_params') ?? {})|filter((v, k) => k != '_locale') %}
 {% set is_en = app.request.locale != 'pl' %}
 
 <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700" aria-label="Main navigation">
@@ -31,9 +32,9 @@
 
                 {# Language picker — links to locale-prefixed URLs #}
                 <nav class="flex items-center gap-1.5 sm:gap-2 h-6" aria-label="Language">
-                    <a href="{{ path(current_route, route_params|merge({_locale: 'en'})) }}" {{ is_en ? 'aria-current="true"' : '' }} class="font-medium transition-colors duration-200 {{ is_en ? 'text-orange-600 dark:text-orange-400 text-base' : 'text-gray-400 dark:text-gray-500 hover:text-orange-600 dark:hover:text-orange-400 text-sm' }}">EN</a>
+                    <a href="{{ current_route ? path(current_route, route_params|merge({_locale: 'en'})) : path('home', {lang: 'en'}) }}" {{ is_en ? 'aria-current="true"' : '' }} class="font-medium transition-colors duration-200 {{ is_en ? 'text-orange-600 dark:text-orange-400 text-base' : 'text-gray-400 dark:text-gray-500 hover:text-orange-600 dark:hover:text-orange-400 text-sm' }}">EN</a>
                     <span class="text-gray-400 text-sm" aria-hidden="true">/</span>
-                    <a href="{{ path(current_route, route_params|merge({_locale: 'pl'})) }}" {{ not is_en ? 'aria-current="true"' : '' }} class="font-medium transition-colors duration-200 {{ is_en ? 'text-gray-400 dark:text-gray-500 hover:text-orange-600 dark:hover:text-orange-400 text-sm' : 'text-orange-600 dark:text-orange-400 text-base' }}">PL</a>
+                    <a href="{{ current_route ? path(current_route, route_params|merge({_locale: 'pl'})) : path('home', {lang: 'pl'}) }}" {{ not is_en ? 'aria-current="true"' : '' }} class="font-medium transition-colors duration-200 {{ is_en ? 'text-gray-400 dark:text-gray-500 hover:text-orange-600 dark:hover:text-orange-400 text-sm' : 'text-orange-600 dark:text-orange-400 text-base' }}">PL</a>
                 </nav>
 
                 {# Theme toggle #}
