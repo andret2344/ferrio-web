@@ -45,7 +45,7 @@ final class SecurityHeaderSubscriber implements EventSubscriberInterface
 
 		$headers->set('X-Content-Type-Options', 'nosniff');
 		$headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
-		$headers->set('Vary', 'Accept-Encoding');
+		$response->setVary(array_values(array_unique([...$response->getVary(), 'Accept-Encoding'])));
 
 		$contentType = $response->headers->get('Content-Type', '');
 

@@ -83,6 +83,7 @@ final class UpcomingControllerErrorTest extends WebTestCase
 		self::assertFalse($headers->hasCacheControlDirective('s-maxage'));
 		self::assertFalse($headers->hasCacheControlDirective('stale-while-revalidate'));
 		self::assertContains('Cookie', $client->getResponse()->getVary());
+		self::assertContains('Accept-Encoding', $client->getResponse()->getVary());
 		self::assertFalse($headers->has('ETag'));
 	}
 }
